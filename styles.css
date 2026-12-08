@@ -141,7 +141,7 @@ a { color: var(--primary); text-decoration: none; }
 
 .card.project { display: flex; flex-direction: column; }
 
-.card.project:has(.card-acao) { transition: opacity .4s ease, transform .4s ease, box-shadow .3s ease, border-color .3s ease; }
+.card.project:has(.card-acao) { position: relative; cursor: pointer; transition: opacity .4s ease, transform .4s ease, box-shadow .3s ease, border-color .3s ease; }
 
 .card.project:has(.card-acao):hover,
 .card.project:has(.card-acao):focus-within {
@@ -156,6 +156,7 @@ a { color: var(--primary); text-decoration: none; }
 
 .card-acao { margin-top: auto; align-self: flex-start; }
 .card-acao svg { width: 16px; height: 16px; }
+.card-acao::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 
 .card.project .card-body .card-nota {
   margin-top: auto; margin-bottom: 0;
