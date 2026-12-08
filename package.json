@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-samuel-araag",
+  "private": true,
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp -R assets dist/assets && html-minifier-terser --collapse-whitespace --conservative-collapse --remove-comments --minify-css true --minify-js true -o dist/index.html index.html && lightningcss --minify -o dist/styles.css styles.css && terser script.js --compress --mangle -o dist/script.js"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0",
+    "lightningcss-cli": "1.33.0",
+    "terser": "5.51.4"
+  }
+}
