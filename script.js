@@ -60,8 +60,9 @@
             }
           }
           raiz.classList.add('chegada');
+          bloqueados.forEach((elemento) => { elemento.inert = false; });
           if (destino) nome.style.transform = destino;
-          setTimeout(finalizar, reduzir ? 400 : 3300);
+          setTimeout(finalizar, reduzir ? 400 : 2600);
         } catch (erro) {
           console.error(erro);
           finalizar();
