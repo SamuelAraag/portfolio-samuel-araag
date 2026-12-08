@@ -14,7 +14,23 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap"
     rel="stylesheet" />
 
+  <link rel="preload" href="assets/fonts/Azonix.woff" as="font" type="font/woff" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      try {
+        var tema = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        raiz.setAttribute('data-theme', tema);
+      } catch (erro) {
+        console.error(erro);
+      }
+      raiz.classList.add('intro');
+      setTimeout(function () {
+        if (!raiz.classList.contains('chegada')) raiz.classList.remove('intro');
+      }, 6000);
+    })();
+  </script>
 
   <link rel="icon" href="assets/purple-ico.png" type="image/png" />
 
@@ -38,6 +54,10 @@
 </head>
 
 <body>
+  <div id="entrada" class="entrada" aria-hidden="true">
+    <p id="entradaNome" class="entrada-nome">Samuel Araag</p>
+    <div id="entradaPista" class="entrada-pista" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
   <a class="skip-link" href="#hero">Ir para conteúdo</a>
   <header class="site-header" role="banner">
     <a href="#hero" class="logo">Sam<span>•</span>Araag</a>

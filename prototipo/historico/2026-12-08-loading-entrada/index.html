@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="pt-br" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfólio de Samuel Araag — Senior Software Engineer e Especialista .NET com foco em backend, arquitetura de software e sistemas distribuídos." />
+  <title>Samuel Araag - Portfólio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="preload" href="Azonix.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="../../../styles.css" />
+
+  <link rel="icon" href="../../../assets/purple-ico.png" type="image/png" />
+
+  <meta property="og:title" content="Samuel Araag - Portfólio" />
+  <meta property="og:description"
+    content="Senior Software Engineer e Especialista .NET. Backend, arquitetura de software, sistemas distribuídos e engenharia assistida por IA." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://araag.com/" />
+
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Samuel Araag",
+        "jobTitle": "Engenheiro de Software Sênior",
+        "email": "mailto:samuel@araag.com",
+        "url": "https://araag.com/",
+        "sameAs": ["https://www.linkedin.com/in/samuelaraag/", "https://github.com/SamuelAraag"]
+      }
+    </script>
+
+  <style>
+    @font-face {
+      font-family: 'azonix';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url('Azonix.woff') format('woff');
+    }
+
+    .entrada { display: none; }
+
+    .intro .entrada {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      transition: opacity .9s ease .5s, visibility 0s 1.4s;
+    }
+
+    .entrada-nome {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      line-height: inherit;
+      color: var(--text);
+      transform-origin: top left;
+      animation: nome-surgir .9s cubic-bezier(.16, 1, .3, 1) backwards;
+    }
+
+    .entrada-nome,
+    [data-versao="a"] .hero-text h1 {
+      font-family: 'azonix', 'Poppins', sans-serif;
+      font-weight: 400;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    [data-versao="b"] .entrada-nome { transform-origin: center; }
+
+    .entrada-pista {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + 64px);
+      width: min(420px, 70vw);
+      height: 1px;
+      transform: translateX(-50%);
+      background: var(--border);
+      transition: opacity .3s ease;
+    }
+
+    .entrada-pista i {
+      display: block;
+      width: calc(var(--progresso, 0) * 100%);
+      height: 100%;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, var(--primary-acc), transparent);
+      transition: width .2s linear;
+    }
+
+    @keyframes nome-surgir {
+      from { opacity: 0; filter: blur(8px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    .intro body { overflow: hidden; }
+
+    .intro .site-header,
+    .intro .hero-text > :not(h1),
+    .intro .hero-image {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro[data-versao="a"] .hero-text h1 { opacity: 0; }
+
+    .intro[data-versao="b"] .hero-text h1 {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .intro .hero-image img { filter: brightness(0); }
+
+    .intro.chegada .entrada {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro.chegada .entrada-pista { opacity: 0; }
+
+    .intro.chegada .entrada-nome {
+      transition: transform .9s cubic-bezier(.65, 0, .35, 1), opacity .6s ease;
+    }
+
+    .intro[data-versao="b"].chegada .entrada-nome {
+      opacity: 0;
+      transform: translateY(-24px);
+      transition: transform .6s cubic-bezier(.55, 0, 1, .45), opacity .5s ease-in;
+    }
+
+    .intro.chegada .entrada { transition-delay: .55s, 1.45s; }
+    .intro[data-versao="b"].chegada .entrada { transition: opacity .7s ease .3s, visibility 0s 1s; }
+
+    .intro.chegada .site-header,
+    .intro.chegada .hero-text > :not(h1),
+    .intro.chegada .hero-image,
+    .intro.chegada .hero-text h1 {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .intro.chegada .hero-text h1 { transition: opacity 0s .9s; }
+    .intro[data-versao="b"].chegada .hero-text h1 { transition: opacity .6s ease .5s, transform .7s cubic-bezier(.16, 1, .3, 1) .5s; }
+    .intro.chegada .hero-text > :not(h1) { transition: opacity .6s ease 1.1s, visibility 0s 1.1s, transform .6s ease 1.1s; }
+    .intro.chegada .hero-text > p.subtitle { transition-delay: .95s; }
+    .intro.chegada .hero-image { transition: opacity .6s ease .7s, visibility 0s .7s; }
+    .intro.chegada .hero-image img { filter: brightness(.85) contrast(1.1); transition: filter 1.7s cubic-bezier(.33, 1, .68, 1) .8s; }
+    [data-theme="light"].intro.chegada .hero-image img { filter: brightness(1.1) contrast(.95); }
+    .intro.chegada .site-header { transition: opacity .6s ease 1.5s, visibility 0s 1.5s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .entrada-nome { animation: none; }
+      .intro.chegada .entrada-nome,
+      .intro[data-versao="b"].chegada .entrada-nome { transform: none; transition: opacity .3s ease; }
+      .intro .entrada,
+      .intro.chegada .entrada,
+      .intro[data-versao="b"].chegada .entrada,
+      .intro.chegada .site-header,
+      .intro.chegada .hero-text > *,
+      .intro.chegada .hero-image,
+      .intro.chegada .hero-image img { transition: opacity .3s ease, visibility 0s, filter .3s ease; transform: none; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: auto; margin: 0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px)); }
+      .site-header { padding: 12px max(24px, env(safe-area-inset-right, 0px)) 12px max(24px, env(safe-area-inset-left, 0px)); }
+      .section { padding: 56px 0; }
+      .hero-content { gap: 32px; padding: 40px 0 56px; }
+      .hero-text .subtitle { margin: 12px 0 8px; text-wrap: balance; }
+      .hero-actions { flex-wrap: wrap; margin-top: 24px; }
+      .hero-actions .btn { flex: 1 1 140px; justify-content: center; }
+      .hero-meta { flex-direction: column; gap: 4px; margin-top: 20px; font-size: .95rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 16px; }
+      .section, .hero { scroll-margin-top: 64px; }
+      .timeline-item ul { padding-left: 18px; }
+      .back-to-top { right: max(24px, env(safe-area-inset-right, 0px)); }
+      .seletor-prototipo { left: 12px; right: 12px; justify-content: center; }
+    }
+
+    .seletor-prototipo {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-alt);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+      font-size: .9rem;
+    }
+
+    .seletor-prototipo .btn { padding: 8px 12px; background: transparent; color: var(--text); }
+    .seletor-prototipo .btn[aria-pressed="true"] { background: var(--primary); color: white; border-color: transparent; }
+  </style>
+  <script>
+    (function () {
+      var parametros = new URLSearchParams(location.search);
+      var versao = parametros.get('v') === 'b' ? 'b' : 'a';
+      var raiz = document.documentElement;
+      raiz.setAttribute('data-versao', versao);
+      try {
+        var tema = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        raiz.setAttribute('data-theme', tema);
+      } catch (erro) {
+        console.error(erro);
+      }
+      raiz.classList.add('intro');
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="entrada" class="entrada" aria-hidden="true">
+    <p id="entradaNome" class="entrada-nome">Samuel Araag</p>
+    <div id="entradaPista" class="entrada-pista" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
+  <a class="skip-link" href="#hero">Ir para conteúdo</a>
+  <header class="site-header" role="banner">
+    <a href="#hero" class="logo">Sam<span>•</span>Araag</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#experiencias">Experiências</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#casos-tecnicos">Casos Técnicos</a>
+      <a href="#skills">Skills</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="themeToggle" class="btn icon" aria-label="Alternar tema" title="Tema">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+      </svg>
+    </button>
+  </header>
+
+  <main id="content">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-content container">
+        <div class="hero-text">
+          <h1 id="hero-title">Samuel Araag</h1>
+          <p class="subtitle">Senior Software Engineer | Especialista .NET</p>
+          <p class="lead">
+            Engenharia de software de ponta a ponta, da concepção e decisões arquiteturais ao go-live e à evolução de
+            sistemas distribuídos de alta performance.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projetos">Ver Projetos</a>
+            <a class="btn ghost" href="#contato">Fale comigo</a>
+          </div>
+          <div class="hero-meta">
+            <span>📍 Goiânia, GO | Presencial • Híbrido • Remoto</span>
+            <span>⚙️ .NET • C# • AWS • Kafka • SQL & NoSQL</span>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img fetchpriority="high" src="../../../assets/profile-photo-sam-otimizada.png" alt="Samuel Araag" />
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="section" aria-labelledby="sobre-title">
+      <div class="container grid-2">
+        <div>
+          <img loading="lazy" src="../../../assets/inovacao-e-tecnologia-equipe.png" alt="" />
+        </div>
+
+        <div>
+          <h2 id="sobre-title">Sobre mim</h2>
+          <p>
+            Atuo como Especialista em Desenvolvimento de Software, com foco em backend, arquitetura de software e
+            sistemas distribuídos. Conduzo produtos de ponta a ponta, das definições com stakeholders à implementação,
+            ao go-live e à evolução contínua, avaliando trade-offs de escala, prazo, custo e manutenção.
+          </p>
+          <p>
+            Entre as iniciativas recentes, conduzi a modularização e a evolução para a nuvem de uma solução fiscal. O
+            MVP entrou em produção em aproximadamente dois meses, com processamento assíncrono via Amazon SQS e suporte
+            a lotes superiores a 900 mil transações.
+          </p>
+          <p>
+            Aplico engenharia de software assistida por IA com Codex e Claude, seguindo práticas de Specification Driven
+            Development no planejamento, na compreensão do domínio e na criação de testes unitários, de frontend e E2E.
+            As decisões arquiteturais, a validação técnica e a qualidade final permanecem sob minha responsabilidade.
+          </p>
+
+          <ul class="tags">
+            <li>Arquitetura .NET</li>
+            <li>Sistemas Distribuídos</li>
+            <li>Event-Driven</li>
+            <li>AWS & Cloud</li>
+            <li>Engenharia assistida por IA</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencias" class="section alt" aria-labelledby="exp-title">
+      <div class="container">
+        <h2 id="exp-title">Experiências Profissionais</h2>
+        <div class="timeline" role="list">
+          <div class="timeline-item" role="listitem">
+            <div class="dot-primary" aria-hidden="true"></div>
+            <div class="content">
+              <h3>Especialista em Desenvolvimento de Software<span class="pill">Atual</span></h3>
+              <p class="experience-meta">Invent Software • jul 2026 — atual • Híbrido</p>
+              <p>Atuo como referência técnica no ciclo completo de engenharia de software, liderando o desenho e a
+                construção de soluções de alta complexidade.</p>
+              <ul>
+                <li>Conduzi a modularização e a evolução para AWS de uma solução fiscal, levando o MVP à produção em
+                  aproximadamente dois meses.</li>
+                <li>Projeto APIs REST versionadas, integrações e processamento assíncrono com Amazon SQS, workers e
+                  arquiteturas orientadas a eventos.</li>
+                <li>Atuo em sistemas críticos com lotes superiores a 900 mil transações, priorizando escalabilidade,
+                  responsividade e resiliência operacional.</li>
+                <li>Uso Codex e Claude com Specification Driven Development no planejamento, na análise de domínio e na
+                  ampliação da cobertura de testes.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <h3>Software Engineer | Liderança Técnica</h3>
+              <p class="experience-meta">Invent Software • mai 2024 — jun 2026 • Presencial</p>
+              <p>Liderei tecnicamente um time .NET que cresceu de 2 para 4 profissionais, apoiando sua evolução e a
+                entrega de projetos corporativos.</p>
+              <ul>
+                <li>Coordenei a evolução da Invent University e da plataforma de licenciamento de add-ons, da concepção
+                  das demandas à entrega.</li>
+                <li>Defini arquiteturas baseadas em Clean Architecture, DDD e SOLID, com foco em escalabilidade,
+                  testabilidade e manutenção.</li>
+                <li>Conduzi code reviews, mentoria e resolução de bloqueios complexos junto ao time.</li>
+                <li>Atuei com Product Owners e stakeholders na análise de requisitos, priorização e desenho de soluções.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <h3>Analista de Desenvolvimento de Software</h3>
+              <p class="experience-meta">Invent Software • ago 2023 — mai 2024 • Presencial</p>
+              <p>Desenvolvi e evoluí aplicações corporativas em C#, .NET e Angular, atuando em backend, frontend e
+                análise de requisitos.</p>
+              <ul>
+                <li>Otimizei índices e consultas no RavenDB, reduzindo em aproximadamente 90% o tempo de resposta em
+                  operações críticas.</li>
+                <li>Atuei como ponto focal técnico da Invent University, garantindo sustentação e evolução funcional.</li>
+                <li>Orientei estagiários e desenvolvedores juniores e participei do desenho arquitetural de novas
+                  funcionalidades.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <h3>Técnico em Desenvolvimento de Software</h3>
+              <p class="experience-meta">Invent Software • ago 2022 — ago 2023 • Presencial</p>
+              <p>Desenvolvi APIs REST em C# e .NET, aplicando SOLID, Clean Code e testes automatizados com xUnit.</p>
+              <ul>
+                <li>Modelei dados e otimizei consultas no RavenDB para aplicações com grande volume de informações.</li>
+                <li>Implementei testes e pipelines de CI/CD no GitLab, automatizando build, validação e entrega.</li>
+                <li>Realizei code reviews, apoiei o onboarding e desenvolvi interfaces Angular e TypeScript integradas ao
+                  backend.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="dot" aria-hidden="true"></div>
+            <div class="content">
+              <h3>Estagiário em Desenvolvimento de Software</h3>
+              <p class="experience-meta">Invent Software • mai 2022 — ago 2022 • Presencial</p>
+              <p>Apoiei o desenvolvimento e a manutenção de sistemas corporativos com C#, .NET, JavaScript e SAPUI5.</p>
+              <ul>
+                <li>Desenvolvi e testei APIs REST com xUnit, aplicando fundamentos de TDD.</li>
+                <li>Participei de code reviews, refatorações e rotinas ágeis com GitLab, Scrum e Kanban.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="section" aria-labelledby="proj-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="proj-title">Projetos em Destaque</h2>
+          <span class="dica">
+            <button type="button" class="dica-gatilho" aria-label="Sobre os links dos projetos"
+              aria-describedby="dica-projetos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </button>
+            <span class="dica-balao" id="dica-projetos" role="tooltip">
+              Alguns projetos não têm link: foram feitos em ambiente corporativo, e tanto o código quanto o acesso são
+              privados.
+            </span>
+          </span>
+        </div>
+        <div class="cards" role="list">
+          <article class="card project" role="listitem">
+            <figure class="project-figura">
+              <img loading="lazy" src="../../../assets/plataforma-ensino.png"
+                alt="Recriação da interface de uma plataforma de ensino, com um curso em destaque e a lista de cursos em andamento. Marca, cursos e usuária são fictícios."
+                class="project-media" />
+              <figcaption class="project-legenda">Mockup recriado para o portfólio. Não reproduz tela, marca ou dado de sistema real.</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>Plataforma de ensino</h3>
+              <p>Plataforma educacional construída do zero, com gestão de cursos com videoaulas, geração de
+                certificado e moderação de comentários com IA.</p>
+              <ul class="tags">
+                <li>.NET</li>
+                <li>Angular</li>
+                <li>RavenDB</li>
+                <li>Vimeo</li>
+              </ul>
+              <p class="card-nota">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Projeto corporativo — sem link público
+              </p>
+            </div>
+          </article>
+          <article class="card project" role="listitem">
+            <figure class="project-figura">
+              <img loading="lazy" src="../../../assets/auditoria.png"
+                alt="Recriação da interface de uma central de auditoria, com os cards dos recursos monitorados e o status de cada um. Marca e nomes de recurso são fictícios."
+                class="project-media" />
+              <figcaption class="project-legenda">Mockup recriado para o portfólio. Não reproduz tela, marca ou dado de sistema real.</figcaption>
+            </figure>
+            <div class="card-body">
+              <h3>Sistema de auditoria</h3>
+              <p>Registro central das mudanças nas entidades principais, com log de auditoria e histórico
+                navegável por item.</p>
+              <ul class="tags">
+                <li>.NET</li>
+                <li>RavenDB</li>
+              </ul>
+              <p class="card-nota">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Projeto corporativo — sem link público
+              </p>
+            </div>
+          </article>
+          <article class="card project" role="listitem">
+            <img loading="lazy" src="../../../assets/cloud-files.png"
+              alt="Tela de arquivos do Cloud Files em modo ícones, com a área de arrastar e soltar acima da lista"
+              class="project-media" />
+            <div class="card-body">
+              <h3>Cloud Files</h3>
+              <p>Armazenamento de arquivos em nuvem, com upload por arrastar e soltar, cota por usuário e
+                visualização em lista ou ícones.</p>
+              <ul class="tags">
+                <li>.NET 9</li>
+                <li>Angular 18</li>
+                <li>RavenDB</li>
+                <li>Docker</li>
+              </ul>
+              <a class="btn ghost small card-acao" href="https://app-cloudfiles.duckdns.org/" target="_blank"
+                rel="noopener noreferrer">
+                Acessar Cloud Files
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span class="apenas-leitor">(abre em nova aba)</span>
+              </a>
+            </div>
+          </article>
+          <article class="card project" role="listitem">
+            <img loading="lazy" src="../../../assets/sam-skills-code.gif"
+              alt="Home do Sam Skills Code com os cards de dicas de programação" class="project-media" />
+            <div class="card-body">
+              <h3>Sam Skills Code</h3>
+              <p>Base de conhecimento pessoal com dicas de programação, padrões C#, comandos Git e soluções para
+                problemas do dia a dia.</p>
+              <ul class="tags">
+                <li>JavaScript</li>
+                <li>GitHub Pages</li>
+              </ul>
+              <a class="btn ghost small card-acao" href="https://samuelaraag.github.io/sam-skills-code/"
+                target="_blank" rel="noopener noreferrer">
+                Acessar Sam Skills Code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span class="apenas-leitor">(abre em nova aba)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <section class="more-projects" aria-labelledby="more-projects-title">
+          <button type="button" class="more-projects-toggle" aria-expanded="false" aria-controls="more-projects-content">
+            <span>
+              <span id="more-projects-title">Mais projetos no ar</span>
+              <span class="more-projects-description">Projetos pessoais disponíveis para explorar</span>
+            </span>
+            <span class="more-projects-action" aria-hidden="true">Ver projetos</span>
+            <svg class="more-projects-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="more-projects-content" class="more-projects-content" hidden>
+            <div class="more-projects-inner">
+              <ul class="more-projects-list" aria-label="Projetos pessoais publicados">
+                <li><div><h3>Ghibli Memories</h3><p>Filmes do Studio Ghibli com busca, filtros e página de detalhes.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/Ghibli-Memories/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Ghibli Memories em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Star Wars Tributo</h3><p>Filmes, personagens, planetas e naves de Star Wars com paginação e página de detalhes.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/star_wars_tribute/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Star Wars Tributo em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Afinador</h3><p>Afinador de violão e outros instrumentos no navegador.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/afinador/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Afinador em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Vinil Player Spotify</h3><p>Player de vinil integrado ao Spotify.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/Vinil-Player-Spotify/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Vinil Player Spotify em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Visualizador 3D</h3><p>Modelos 3D no navegador com Three.js.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/visualizador-3d/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Visualizador 3D em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Jogo da velha</h3><p>Jogo da velha.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/jogo-da-velha/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Jogo da velha em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Galeria de fotos</h3><p>Galeria de fotos.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/galeria-fotos/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Galeria de fotos em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Give Me Some Advice</h3><p>Conselhos aleatórios de uma API externa.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/Give-Me-Some-Advice/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Give Me Some Advice em nova aba">Abrir projeto</a></div></li>
+                <li><div><h3>Tema escuro com Bootstrap</h3><p>Site com tema escuro em Bootstrap.</p></div><div class="more-projects-links"><a class="btn ghost small more-project-link" href="https://samuelaraag.github.io/Bootstrap_Tema-modo-escuro/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Tema escuro com Bootstrap em nova aba">Abrir projeto</a></div></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="casos-tecnicos" class="section alt" aria-labelledby="cases-title">
+      <div class="container">
+        <h2 id="cases-title">Casos Técnicos & Decisões de Arquitetura</h2>
+        <p class="section-description"><em>Uma síntese das principais decisões arquiteturais e desafios técnicos
+            superados ao longo da minha trajetória.</em></p>
+
+        <article class="case">
+          <div class="case-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+              <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+              <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+              <path d="M5 16v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"></path>
+              <path d="M12 8v3"></path>
+            </svg>
+            <h3>Mensageria com RabbitMQ: Desacoplamento e responsabilidade</h3>
+          </div>
+          <p class="case-context">
+            O projeto PR Manager necessitava de um sistema eficiente para notificações de status, além de estrutura para
+            backups e orquestração de processos.
+          </p>
+
+          <p>
+            Modelei um fluxo focado em eventos de domínio utilizando exchanges fanout. A responsabilidade de escutar os
+            eventos foi transferida para consumers independentes, removendo a dependência direta do producer sobre quem
+            receberá a mensagem.
+          </p>
+
+          <ul>
+            <li><strong>Trade-offs:</strong> aumento da complexidade operacional e maior necessidade de observabilidade
+              em processos assíncronos</li>
+            <li><strong>Impacto:</strong> desacoplamento real de responsabilidades, escalabilidade horizontal e
+              resiliência via retry e controle de DLQ</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="case-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18"></path>
+              <path d="m19 9-5 5-4-4-3 3"></path>
+            </svg>
+            <h3>Analytics de alta performance: Otimização e modelagem de leitura</h3>
+          </div>
+          <p class="case-context">
+            Plataforma analítica com grande volume de dados fiscais e uso
+            intenso de dashboards. Com o crescimento da base, consultas
+            começaram a degradar severamente.
+          </p>
+
+          <p>
+            Tratei o problema como um erro de modelagem de leitura, e não como
+            falta de otimização. Redesenhei o acesso aos dados utilizando Map
+            Index do RavenDB, pré-processando agregações durante a indexação.
+          </p>
+
+          <ul>
+            <li><strong>Trade-offs:</strong> custo maior de indexação,
+              consistência eventual</li>
+            <li><strong>Impacto:</strong> dashboards com resposta quase
+              instantânea, base preparada para escalar</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="case-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+              </path>
+            </svg>
+            <h3>Controle de auditoria - Monitoramento de modificações dentro do sistema</h3>
+          </div>
+          <p class="case-context">
+            Ambiente regulado com exigência de rastreabilidade clara de
+            alterações.
+          </p>
+
+          <p>
+            Avaliei o uso de Revisions do RavenDB por meio de POC em escala
+            real, mas optei por uma collection própria de auditoria,
+            explicitamente modelada no domínio. Isso garantiu um filtro inteligente e agrupamentos simplificados.
+          </p>
+
+          <ul>
+            <li><strong>Trade-offs:</strong> mais storage e responsabilidade na
+              aplicação</li>
+            <li><strong>Impacto:</strong> auditorias rápidas, compreensíveis e
+              confiáveis</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="case-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <h3>Plataforma de ensino - Cursos com vídeos e certificados</h3>
+          </div>
+          <p class="case-context">
+            Plataforma educacional construída do zero, com necessidade de
+            crescimento contínuo.
+          </p>
+
+          <p>
+            Implementei validações centralizadas via Action Filters,
+            formulários complexos com FormGroup no Angular, integração direta
+            com a API do Vimeo e migração controlada do Firebase para RavenDB.
+          </p>
+
+          <ul>
+            <li><strong>Trade-offs:</strong> maior complexidade
+              arquitetural</li>
+            <li><strong>Impacto:</strong> plataforma preparada para escalar
+              usuários e conteúdos</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="case-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2.5"></path>
+              <path d="M9 11V9a3 3 0 0 1 6 0v2"></path>
+              <path d="M13 11h4a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2.5"></path>
+              <circle cx="12" cy="16" r="1"></circle>
+            </svg>
+            <h3>Moderação de Comentários - IA Assistida</h3>
+          </div>
+          <p class="case-context">
+            Crescimento da plataforma educacional tornou a moderação manual
+            inviável.
+          </p>
+
+          <p>
+            Modelei um fluxo de moderação assistida por IA, onde a decisão
+            final permanece humana, reduzindo carga operacional sem
+            comprometer a experiência do usuário.
+          </p>
+
+          <ul>
+            <li><strong>Trade-offs:</strong> falsos positivos e dependência de
+              modelos externos</li>
+            <li><strong>Impacto:</strong> redução operacional com controle e
+              segurança</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <div class="case-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
+            <h3>Processamento em Massa - Estabilidade sob Pressão</h3>
+          </div>
+          <p class="case-context">
+            Processamento de lotes superiores a 900 mil transações em sistemas fiscais críticos.
+          </p>
+
+          <p>
+            Estruturei workers e processos assíncronos para preservar a responsividade das APIs, com reprocessamento e
+            liberação progressiva de recursos para ampliar a resiliência operacional.
+          </p>
+
+          <ul>
+            <li><strong>Trade-offs:</strong> maior complexidade operacional e necessidade de observabilidade</li>
+            <li><strong>Impacto:</strong> sistema resiliente e previsível em
+              cenários extremos</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="skills" class="section alt" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title">Competências Técnicas</h2>
+        <ul class="tags">
+          <li>C# & .NET Core</li>
+          <li>Microsserviços & Event-Driven</li>
+          <li>AWS (SQS, EC2, Lambda)</li>
+          <li>RabbitMQ & Kafka</li>
+          <li>RavenDB, SQL Server & PostgreSQL</li>
+          <li>Clean Architecture & SOLID</li>
+          <li>CI/CD, Docker & Kubernetes</li>
+          <li>Angular, React & TypeScript</li>
+          <li>Testes unitários, frontend & E2E</li>
+          <li>Codex, Claude & Specification Driven Development</li>
+        </ul>
+      </div>
+    </section>
+
+
+
+    <section id="contato" class="section" aria-labelledby="contato-title">
+      <div class="container text-center">
+        <h2 id="contato-title">Vamos conversar</h2>
+        <p>Parcerias, oportunidades e desafios. Me encontra por aqui:</p>
+        <ul class="contact-list centered" role="list">
+          <li>
+            <a class="btn ghost" href="https://www.linkedin.com/in/samuelaraag/" target="_blank"
+              rel="noopener noreferrer">
+              LinkedIn <span class="apenas-leitor">(abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn ghost" href="https://github.com/SamuelAraag" target="_blank" rel="noopener noreferrer">
+              GitHub <span class="apenas-leitor">(abre em nova aba)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <p>© <span id="year"></span> Samuel Araag</p>
+      </div>
+      <div class="social" aria-label="Redes sociais">
+        <a href="https://github.com/SamuelAraag" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/samuelaraag/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
+
+
+
+  <div class="seletor-prototipo" role="group" aria-label="Versão do loading">
+    <a class="btn" href="?v=a" data-v="a">A: nome vira título</a>
+    <a class="btn" href="?v=b" data-v="b">B: cortina</a>
+    <button class="btn" type="button" id="repetirIntro">Repetir</button>
+  </div>
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      var versao = raiz.getAttribute('data-versao');
+      document.querySelectorAll('.seletor-prototipo [data-v]').forEach(function (link) {
+        link.setAttribute('aria-pressed', String(link.dataset.v === versao));
+      });
+      document.getElementById('repetirIntro').addEventListener('click', function () {
+        try { location.reload(); } catch (erro) { console.error(erro); }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      if (!raiz.classList.contains('intro')) return;
+
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+
+        var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var versao = raiz.getAttribute('data-versao');
+        var pista = document.getElementById('entradaPista');
+        var nome = document.getElementById('entradaNome');
+        var titulo = document.getElementById('hero-title');
+        var foto = document.querySelector('.hero-image img');
+        var INTRODUCAO = reduzir ? 0 : 1600;
+        var LIMITE = 4000;
+        var inicio = performance.now();
+        var etapas = 3;
+        var concluidas = 0;
+        var chegou = false;
+
+        var concluir = function () { concluidas = Math.min(etapas, concluidas + 1); };
+
+        var esperarFoto = foto && !foto.complete
+          ? new Promise(function (ok) { foto.addEventListener('load', ok, { once: true }); foto.addEventListener('error', ok, { once: true }); })
+          : Promise.resolve();
+        var esperarFontes = document.fonts && document.fonts.load ? document.fonts.load("400 1em azonix").then(function () { return document.fonts.ready; }) : Promise.resolve();
+        var esperarPagina = document.readyState === 'complete'
+          ? Promise.resolve()
+          : new Promise(function (ok) { window.addEventListener('load', ok, { once: true }); });
+
+        [esperarFoto, esperarFontes, esperarPagina].forEach(function (promessa) {
+          promessa.then(concluir, concluir);
+        });
+
+        var desenhar = function (agora) {
+          if (chegou) return;
+          try {
+            var tempo = INTRODUCAO ? Math.min(1, (agora - inicio) / INTRODUCAO) : 1;
+            var progresso = Math.min(concluidas / etapas, tempo);
+            pista.style.setProperty('--progresso', progresso);
+            pista.setAttribute('aria-valuenow', String(Math.round(progresso * 100)));
+            if (progresso >= 1 || agora - inicio > LIMITE) return chegar();
+            requestAnimationFrame(desenhar);
+          } catch (erro) {
+            console.error(erro);
+            chegar();
+          }
+        };
+
+        var chegar = function () {
+          if (chegou) return;
+          chegou = true;
+          try {
+            pista.style.setProperty('--progresso', 1);
+          } catch (erro) {
+            console.error(erro);
+          }
+          setTimeout(function () {
+            var destino = null;
+            try {
+              if (versao === 'a' && !reduzir) {
+                var de = nome.getBoundingClientRect();
+                var para = titulo.getBoundingClientRect();
+                destino = 'translate(' + (para.left - de.left) + 'px, ' + (para.top - de.top) + 'px) scale(' + (para.height / de.height) + ')';
+              }
+            } catch (erro) {
+              console.error(erro);
+            }
+            raiz.classList.add('chegada');
+            if (destino) nome.style.transform = destino;
+            setTimeout(function () {
+              raiz.classList.remove('intro', 'chegada');
+            }, reduzir ? 400 : 3300);
+          }, reduzir ? 0 : 250);
+        };
+
+        requestAnimationFrame(desenhar);
+      } catch (erro) {
+        console.error(erro);
+        raiz.classList.remove('intro');
+      }
+    })();
+  </script>
+  <script src="../../../script.js"></script>
+</body>
+
+</html>

@@ -97,3 +97,84 @@ moreProjectsToggle?.addEventListener('click', () => {
     moreProjectsContent.hidden = true;
   }, 320);
 });
+
+(() => {
+  const raiz = document.documentElement;
+  if (!raiz.classList.contains('intro')) return;
+
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
+    const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pista = document.getElementById('entradaPista');
+    const nome = document.getElementById('entradaNome');
+    const titulo = document.getElementById('hero-title');
+    const foto = document.querySelector('.hero-image img');
+    const INTRODUCAO = reduzir ? 0 : 1600;
+    const LIMITE = 4000;
+    const inicio = performance.now();
+    const esperas = [];
+    let concluidas = 0;
+    let chegou = false;
+
+    const aguardar = (alvo, evento) => new Promise((ok) => alvo.addEventListener(evento, ok, { once: true }));
+
+    esperas.push(foto && !foto.complete ? Promise.race([aguardar(foto, 'load'), aguardar(foto, 'error')]) : Promise.resolve());
+    esperas.push(document.fonts?.load ? document.fonts.load('400 1em azonix').then(() => document.fonts.ready) : Promise.resolve());
+    esperas.push(document.readyState === 'complete' ? Promise.resolve() : aguardar(window, 'load'));
+
+    const concluir = () => { concluidas += 1; };
+    esperas.forEach((espera) => espera.then(concluir, concluir));
+
+    const finalizar = () => {
+      raiz.classList.remove('intro', 'chegada');
+      nome.style.transform = '';
+    };
+
+    const chegar = () => {
+      if (chegou) return;
+      chegou = true;
+      pista.style.setProperty('--progresso', 1);
+      setTimeout(() => {
+        try {
+          let destino = '';
+          if (!reduzir) {
+            const de = nome.getBoundingClientRect();
+            const para = titulo.getBoundingClientRect();
+            destino = `translate(${para.left - de.left}px, ${para.top - de.top}px) scale(${para.height / de.height})`;
+          }
+          raiz.classList.add('chegada');
+          if (destino) nome.style.transform = destino;
+          setTimeout(finalizar, reduzir ? 400 : 3300);
+        } catch (erro) {
+          console.error(erro);
+          finalizar();
+        }
+      }, reduzir ? 0 : 250);
+    };
+
+    const desenhar = (agora) => {
+      if (chegou) return;
+      try {
+        const tempo = INTRODUCAO ? Math.min(1, (agora - inicio) / INTRODUCAO) : 1;
+        const progresso = Math.min(concluidas / esperas.length, tempo);
+        pista.style.setProperty('--progresso', progresso);
+        pista.setAttribute('aria-valuenow', String(Math.round(progresso * 100)));
+        if (progresso >= 1 || agora - inicio > LIMITE) {
+          chegar();
+          return;
+        }
+        requestAnimationFrame(desenhar);
+      } catch (erro) {
+        console.error(erro);
+        finalizar();
+      }
+    };
+
+    requestAnimationFrame(desenhar);
+  } catch (erro) {
+    console.error(erro);
+    raiz.classList.remove('intro');
+  }
+})();
