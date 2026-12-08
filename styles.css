@@ -141,12 +141,10 @@ a { color: var(--primary); text-decoration: none; }
 
 .card.project { display: flex; flex-direction: column; }
 
-.card.project:has(.card-acao) { position: relative; overflow: visible; }
-.card.project:has(.card-acao)::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; }
+.card.project:has(.card-acao) { transition: opacity .4s ease, transform .4s ease, box-shadow .3s ease, border-color .3s ease; }
 
 .card.project:has(.card-acao):hover,
 .card.project:has(.card-acao):focus-within {
-  transform: translateY(-8px);
   box-shadow: 0 12px 40px rgba(124, 92, 255, 0.15);
   border-color: var(--primary);
 }
